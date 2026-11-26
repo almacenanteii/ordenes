@@ -3294,9 +3294,9 @@ function imprimirOPUbicacion(op) {
   const faltantes = filas.filter(f => f.sinUbic).length;
 
   const filasHtml = filas.length ? filas.map(f => `<tr${f.sinUbic ? ' style="border:2px solid #000"' : ''}>
-      <td style="text-align:center;font-size:20px;font-weight:bold">${f.parada}</td>
+      <td style="text-align:center;font-size:15px;font-weight:bold">${f.parada}</td>
       <td style="text-align:center">☐</td>
-      <td style="font-size:20px;font-weight:bold">${f.sinUbic ? '⚠️ SIN UBICACIÓN' : f.ubicTxt}</td>
+      <td style="font-size:13px;font-weight:bold">${f.sinUbic ? '⚠️ SIN UBIC.' : f.ubicTxt}</td>
       <td>${f.cod}</td>
       <td style="text-align:center">${f.lote || 'S/LOTE'}</td>
       <td style="text-align:center;font-weight:bold">${f.cant.toLocaleString()}</td>
@@ -3310,19 +3310,20 @@ function imprimirOPUbicacion(op) {
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>OP ${r.op} - Ubicaciones</title>
   <style>
     @page { size: landscape; margin: 12mm; }
-    body{font-family:Arial,sans-serif;padding:30px;color:#111}
+    body{font-family:Arial,sans-serif;padding:18px;color:#111}
     h1{font-size:44px;margin:0 0 6px;letter-spacing:1px}
     .sub{font-size:15px;color:#555;margin-bottom:4px}
     .meta{font-size:13px;color:#777;margin-bottom:20px}
     .wrap{display:flex;gap:16px;align-items:flex-start}
     .tabla{flex:1;min-width:0}
-    .mapa{width:300px;flex:none;border:2px solid #000;padding:6px;box-sizing:border-box}
+    .mapa{width:200px;flex:none;border:2px solid #000;padding:6px;box-sizing:border-box}
     .mapa .tit{font-size:12px;font-weight:bold;text-align:center;margin-bottom:4px}
     .mapa .leyenda{font-size:10px;color:#222;margin-top:4px;line-height:1.35}
-    table{width:100%;border-collapse:collapse;margin-top:10px}
-    th,td{border:1px solid #333;padding:6px;font-size:13px;text-align:left}
+    table{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+    th,td{border:1px solid #333;padding:4px;font-size:12px;text-align:left;word-wrap:break-word;overflow-wrap:anywhere}
     th{background:#eee}
     tr{page-break-inside:avoid}
+    td{height:34px}
     .resumen{margin-top:14px;font-size:14px;display:flex;gap:30px}
     .resumen b{font-size:16px}
     .alerta{font-weight:bold}
@@ -3334,7 +3335,8 @@ function imprimirOPUbicacion(op) {
     <div class="wrap">
       <div class="tabla">
         <table>
-          <tr><th>#</th><th>✔</th><th>📍 Ubicación</th><th>Material</th><th>Lote</th><th>Cant. OP</th><th>Lote Surtido</th><th>Cant. Surtida</th></tr>
+          <colgroup><col style="width:26px"><col style="width:26px"><col style="width:66px"><col style="width:92px"><col style="width:86px"><col style="width:54px"><col style="width:280px"><col style="width:96px"></colgroup>
+          <tr><th>#</th><th>✔</th><th>📍 Ubic.</th><th>Material</th><th>Lote</th><th>Cant. OP</th><th>Lote Surtido</th><th>Cant. Surtida</th></tr>
           ${filasHtml}
         </table>
       </div>
