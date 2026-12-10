@@ -3266,7 +3266,10 @@ function imprimirOPUbicacion(op) {
     const p = item.split(':');
     const cod  = (p[0]||'').trim().toUpperCase();
     const cant = parseFloat(p[1]) || 0;
-    const lote = (p[2]||'').trim();
+    // Si el PDF no traía lote, el parser pudo tomar otra columna numérica
+    // (ej. "336.000"). Un lote real nunca es solo un número con decimales.
+    let lote = (p[2]||'').trim();
+    if (/^[\d,]+\.\d+$/.test(lote)) lote = '';
     const loteU = lote.toUpperCase();
     const ubicaciones = (loteU && ubicPorClaveLote[cod + '|' + loteU]) || ubicPorClave[cod] || [];
     const sinUbic = !ubicaciones.length;
@@ -3295,11 +3298,11 @@ function imprimirOPUbicacion(op) {
 
   const filasHtml = filas.length ? filas.map(f => `<tr${f.sinUbic ? ' style="border:2px solid #000"' : ''}>
       <td style="text-align:center;font-size:15px;font-weight:bold">${f.parada}</td>
-      <td style="text-align:center">☐</td>
       <td style="font-size:13px;font-weight:bold">${f.sinUbic ? '⚠️ SIN UBIC.' : f.ubicTxt}</td>
       <td>${f.cod}</td>
-      <td style="text-align:center">${f.lote || 'S/LOTE'}</td>
+      <td style="text-align:center;font-size:10px">${f.lote || 'S/LOTE'}</td>
       <td style="text-align:center;font-weight:bold">${f.cant.toLocaleString()}</td>
+      <td style="text-align:center">&nbsp;</td>
       <td style="text-align:center">&nbsp;</td>
       <td style="text-align:center">&nbsp;</td>
     </tr>`).join('') : `<tr><td colspan="8" style="text-align:center;color:#777">Sin materiales registrados</td></tr>`;
@@ -3335,8 +3338,8 @@ function imprimirOPUbicacion(op) {
     <div class="wrap">
       <div class="tabla">
         <table>
-          <colgroup><col style="width:4.5%"><col style="width:4.5%"><col style="width:11.5%"><col style="width:17.5%"><col style="width:15%"><col style="width:9%"><col style="width:20%"><col style="width:18%"></colgroup>
-          <tr><th>#</th><th>✔</th><th>📍 Ubic.</th><th>Material</th><th>Lote</th><th>Cant. OP</th><th>Lote Surtido</th><th>Cant. Surtida</th></tr>
+          <colgroup><col style="width:4.5%"><col style="width:11.5%"><col style="width:16.5%"><col style="width:13%"><col style="width:8.5%"><col style="width:17%"><col style="width:13%"><col style="width:16%"></colgroup>
+          <tr><th>#</th><th>📍 Ubic.</th><th>Material</th><th>Lote</th><th>Cant. OP</th><th>Lote Surtido</th><th>Cant. Surtida</th><th>No. Movimiento</th></tr>
           ${filasHtml}
         </table>
       </div>
