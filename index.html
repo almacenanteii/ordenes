@@ -3305,8 +3305,7 @@ function imprimirOPUbicacion(op) {
       <td style="text-align:center">&nbsp;</td>
       <td style="text-align:center">&nbsp;</td>
       <td style="text-align:center">&nbsp;</td>
-      <td style="text-align:center">&nbsp;</td>
-    </tr>`).join('') : `<tr><td colspan="9" style="text-align:center;color:#777">Sin materiales registrados</td></tr>`;
+    </tr>`).join('') : `<tr><td colspan="8" style="text-align:center;color:#777">Sin materiales registrados</td></tr>`;
 
   const ahora = new Date();
   const fechaImpresion = ahora.toLocaleDateString('es-MX') + ' ' + ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
@@ -3328,6 +3327,8 @@ function imprimirOPUbicacion(op) {
     th{background:#eee}
     tr{page-break-inside:avoid}
     td{height:34px}
+    .mov{margin-top:16px;font-size:14px;font-weight:bold;display:flex;align-items:flex-end;gap:8px}
+    .mov .linea{flex:1;border-bottom:1.5px solid #000;height:20px}
     .resumen{margin-top:14px;font-size:14px;display:flex;gap:30px}
     .resumen b{font-size:16px}
     .alerta{font-weight:bold}
@@ -3339,10 +3340,11 @@ function imprimirOPUbicacion(op) {
     <div class="wrap">
       <div class="tabla">
         <table>
-          <colgroup><col style="width:4%"><col style="width:10.5%"><col style="width:15%"><col style="width:11.5%"><col style="width:8%"><col style="width:15%"><col style="width:12%"><col style="width:10%"><col style="width:14%"></colgroup>
-          <tr><th>#</th><th>📍 Ubic.</th><th>Material</th><th>Lote</th><th>Cant. OP</th><th>Lote Surtido</th><th>Cant. Surtida</th><th>Excedente</th><th>No. Movimiento</th></tr>
+          <colgroup><col style="width:4.5%"><col style="width:11.5%"><col style="width:16.5%"><col style="width:13%"><col style="width:8.5%"><col style="width:17%"><col style="width:15%"><col style="width:14%"></colgroup>
+          <tr><th>#</th><th>📍 Ubic.</th><th>Material</th><th>Lote</th><th>Cant. OP</th><th>Lote Surtido</th><th>Cant. Surtida</th><th>Excedente</th></tr>
           ${filasHtml}
         </table>
+        <div class="mov">No. Movimiento (excedente): <span class="linea"></span></div>
       </div>
       <div class="mapa">
         <div class="tit">MAPA DE SURTIDO</div>
